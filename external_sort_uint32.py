@@ -42,8 +42,6 @@ def convert_text_to_binary(text_file, binary_file, buffer_size=IO_BUFFER_SIZE):
     with open_input_file(text_file) as source, open(binary_file, "wb") as output:
         for line in source:
             line = line.strip()
-
-            # 空行直接跳过。正常数据里不会有空行，但这样写更方便。
             if not line:
                 continue
 
@@ -51,13 +49,10 @@ def convert_text_to_binary(text_file, binary_file, buffer_size=IO_BUFFER_SIZE):
             buffer.append(number)
             total_count += 1
 
-            # 不要每读一个数字就写磁盘。
-            # 攒够一批再写，可以减少磁盘写入次数。
             if len(buffer) >= buffer_size:
                 write_numbers(output, buffer)
                 buffer = array("I")
 
-        # 文件末尾可能还剩不到 buffer_size 个数字，也要写出去。
         if buffer:
             write_numbers(output, buffer)
 
